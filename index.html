@@ -7,7 +7,52 @@
 	<link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<h1>おきめも</h1>
+	<main class="app-shell">
+		<header class="page-header">
+			<p class="eyebrow">ものの置き場所メモ</p>
+			<h1>おきめも</h1>
+			<p class="page-description">よく使うものの定位置を記録して、探す時間を減らしましょう。</p>
+		</header>
+
+		<section class="entry-section" aria-labelledby="entry-heading">
+			<h2 id="entry-heading">アイテムを登録</h2>
+			<form id="item-form">
+				<div class="form-fields">
+					<div class="field">
+						<label for="item-name-input">アイテムの名前</label>
+						<input id="item-name-input" name="item-name" type="text" placeholder="例：家の鍵" required>
+					</div>
+					<div class="field">
+						<label for="location-input">定位置</label>
+						<input id="location-input" name="location" type="text" placeholder="例：玄関のトレー" required>
+					</div>
+					<button id="record-button" type="submit">表に追加</button>
+				</div>
+			</form>
+		</section>
+
+		<section class="list-section" aria-labelledby="list-heading">
+			<div class="list-heading">
+				<h2 id="list-heading">登録したアイテム</h2>
+				<span id="item-count" class="item-count" aria-live="polite">0件</span>
+			</div>
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th scope="col">アイテム</th>
+							<th scope="col">定位置</th>
+						</tr>
+					</thead>
+					<tbody id="item-list">
+						<tr class="empty-row">
+							<td colspan="2">まだ登録がありません</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+	</main>
 	<script src="app.js"></script>
 </body>
 </html>
