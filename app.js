@@ -27,7 +27,7 @@ function renderItems() {
 		row.className = "empty-row";
 		const cell = document.createElement("td");
 		cell.colSpan = 2;
-		cell.textContent = "まだ登録がありません";
+		cell.textContent = "まだ登録がありません。";
 		row.append(cell);
 		itemList.append(row);
 		return;
