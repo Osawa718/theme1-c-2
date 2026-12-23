@@ -22,6 +22,37 @@ try {
 	items = [];
 }
 
+function normalizeKana(value) {
+	const normalized = value.normalize("NFKC");
+	return normalized.replace(/[\u30A1-\u30F6]/g, (character) =>
+		String.fromCharCode(character.charCodeAt(0) - 0x60)
+	);
+}
+
+function getSortKey(value, originalIndex) {
+	const firstCharacter = value[0] || "";
+	const normalizedKana = normalizeKana(value);
+	const normalizedFirstCharacter = normalizedKana[0] || "";
+
+	if (/^[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/.test(firstCharacter)) {
+		return { category: 0, text: "", width: 0, originalIndex };
+	}
+	if (/^[ぁ-んァ-ヶ]/.test(normalizedFirstCharacter)) {
+		return { category: 1, text: normalizedKana, width: 0, originalIndex };
+	}
+	if (/^[A-Za-zＡ-Ｚａ-ｚ]/.test(firstCharacter)) {
+		const text = value.normalize("NFKC");
+		const width = /^[A-Za-z]/.test(firstCharacter) ? 0 : 1;
+		return { category: 2, text, width, originalIndex };
+	}
+	if (/^[0-9０-９]/.test(firstCharacter)) {
+		const text = value.normalize("NFKC");
+		const width = /^[0-9]/.test(firstCharacter) ? 0 : 1;
+		return { category: 3, text, width, originalIndex };
+	}
+	return { category: 4, text: "", width: 0, originalIndex };
+}
+
 function renderItems() {
 	itemList.replaceChildren();
 	itemCount.textContent = `${items.length}件`;
@@ -37,7 +68,24 @@ function renderItems() {
 		return;
 	}
 
-	for (const [index, item] of items.entries()) {
+	const sortedItems = [...items].map((item, originalIndex) => ({
+		item,
+		key: getSortKey(item.name, originalIndex)
+	})).sort((a, b) => {
+		if (a.key.category !== b.key.category) {
+			return a.key.category - b.key.category;
+		}
+		if (a.key.category === 0 || a.key.category === 4) {
+			return a.key.originalIndex - b.key.originalIndex;
+		}
+		if (a.key.width !== b.key.width) {
+			return a.key.width - b.key.width;
+		}
+		const textOrder = a.key.text.localeCompare(b.key.text, "ja", { sensitivity: "base" });
+		return textOrder || a.key.originalIndex - b.key.originalIndex;
+	}).map(({ item }) => item);
+
+	for (const item of sortedItems) {
 		const row = document.createElement("tr");
 		const nameCell = document.createElement("td");
 		const locationCell = document.createElement("td");
@@ -52,7 +100,7 @@ function renderItems() {
 		deleteButton.type = "button";
 		deleteButton.textContent = "削除";
 		deleteButton.addEventListener("click", () => {
-			deleteIndex = index;
+			deleteIndex = items.indexOf(item);
 			deleteDialog.showModal();
 		});
 
