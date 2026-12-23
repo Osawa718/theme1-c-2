@@ -2,6 +2,32 @@
 	box-sizing: border-box;
 }
 
+body {
+	margin: 0;
+	background: #f4f7f6;
+	color: #1f3433;
+	font-family: "Yu Gothic UI", "Hiragino Kaku Gothic ProN", sans-serif;
+	line-height: 1.5;
+}
+
+.app-shell {
+	width: min(960px, calc(100% - 2rem));
+	margin: 0 auto;
+	padding: 2rem 0;
+}
+
+.page-header,
+.entry-section,
+.list-section {
+	margin-bottom: 1.5rem;
+}
+
+.page-header h1,
+.entry-section h2,
+.list-section h2 {
+	color: #173b33;
+}
+
 #item-form .form-fields {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
@@ -56,6 +82,22 @@
 	outline-offset: 2px;
 }
 
+.list-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.item-count {
+	flex: 0 0 auto;
+	padding: 0.35rem 0.75rem;
+	border: 1px solid #87939b;
+	border-radius: 999px;
+	background: #fff;
+	font-weight: 700;
+}
+
 .table-wrap {
 	width: 100%;
 	overflow-x: auto;
@@ -67,30 +109,147 @@
 	border-collapse: collapse;
 }
 
+.table-wrap {
+	border-radius: 8px;
+	background: #fff;
+}
+
 .table-wrap th,
 .table-wrap td {
 	padding: 0.75rem 1rem;
-	border: 1px solid #87939b;
+	border: 1px solid #61727b;
 	text-align: left;
-	vertical-align: top;
+	vertical-align: middle;
 	overflow-wrap: anywhere;
 }
 
 .table-wrap th {
-	background: #e8f1ee;
-	color: #173b33;
+	background: #176b58;
+	color: #fff;
+	font-weight: 700;
+}
+
+.table-wrap tbody tr:not(.empty-row) td {
+	background: #fff;
+	color: #1f3433;
 }
 
 .table-wrap tbody tr:nth-child(even):not(.empty-row) td {
-	background: #f5f8f7;
+	background: #eaf1f4;
+}
+
+.table-wrap tbody tr:not(.empty-row):hover td {
+	background: #dcebe7;
+}
+
+.table-wrap tbody td button {
+	min-width: 64px;
+	min-height: 44px;
+	padding: 0.625rem 0.75rem;
+	border: 1px solid #94271f;
+	border-radius: 6px;
+	background: #b93227;
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.table-wrap tbody td button:hover {
+	background: #94271f;
+}
+
+.table-wrap tbody td button:focus-visible {
+	outline: 3px solid #2675c7;
+	outline-offset: 2px;
 }
 
 .table-wrap .empty-row td {
+	background: #f3f6f7;
 	text-align: center;
-	color: #52616a;
+	color: #40545a;
+}
+
+#delete-dialog {
+	width: min(420px, calc(100% - 2rem));
+	padding: 1.25rem;
+	border: 1px solid #87939b;
+	border-radius: 8px;
+	color: #173b33;
+	box-shadow: 0 12px 32px rgb(23 59 51 / 25%);
+}
+
+#delete-dialog::backdrop {
+	background: rgb(23 59 51 / 45%);
+}
+
+#delete-dialog p {
+	margin: 0 0 1.25rem;
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+#delete-dialog form div {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.75rem;
+}
+
+#delete-cancel-button,
+#delete-confirm-button {
+	min-height: 44px;
+	padding: 0.625rem 1rem;
+	border-radius: 6px;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+#delete-cancel-button {
+	border: 1px solid #87939b;
+	background: #fff;
+	color: #173b33;
+}
+
+#delete-confirm-button {
+	border: 1px solid #a62a1f;
+	background: #b93227;
+	color: #fff;
+}
+
+#delete-cancel-button:hover {
+	background: #edf3f1;
+}
+
+#delete-confirm-button:hover {
+	background: #94271f;
+}
+
+#delete-cancel-button:focus-visible,
+#delete-confirm-button:focus-visible {
+	outline: 3px solid #2675c7;
+	outline-offset: 2px;
 }
 
 @media (max-width: 600px) {
+	.app-shell {
+		width: min(100% - 1rem, 960px);
+		padding: 1rem 0;
+	}
+
+	.page-header h1 {
+		font-size: 1.75rem;
+	}
+
+	.entry-section,
+	.list-section {
+		margin-bottom: 1rem;
+	}
+
+	.list-heading {
+		align-items: baseline;
+	}
+
 	#item-form .form-fields {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0.875rem;
@@ -100,8 +259,38 @@
 		width: 100%;
 	}
 
+	.table-wrap {
+		overflow-x: hidden;
+	}
+
+	.table-wrap table {
+		min-width: 0;
+	}
+
 	.table-wrap th,
 	.table-wrap td {
-		padding: 0.65rem;
+		padding: 0.65rem 0.5rem;
+		font-size: 0.875rem;
+	}
+
+	.table-wrap tbody td:first-child {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.table-wrap tbody td button {
+		min-width: 56px;
+		padding-inline: 0.5rem;
+	}
+
+	#delete-dialog form div {
+		flex-direction: column-reverse;
+	}
+
+	#delete-cancel-button,
+	#delete-confirm-button {
+		width: 100%;
 	}
 }
